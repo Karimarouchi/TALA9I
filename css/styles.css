@@ -1,0 +1,348 @@
+/* ================================================
+   Taalaki — Global Stylesheet
+   Design: Soft Power & Feminine Authority
+   ================================================ */
+
+/* ── Smooth Scrolling ── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Page Fade-In ── */
+@keyframes pageFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+body {
+  animation: pageFade 0.5s ease both;
+  background: radial-gradient(circle at top right, #f3dfe8, transparent 40%),
+              radial-gradient(circle at bottom left, #f5cfc8, transparent 40%),
+              #fcf4f7;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* ── Navbar — transparent → frosted on scroll ── */
+#main-nav {
+  transition:
+    background 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#main-nav:not(.nav-scrolled) {
+  background: transparent;
+}
+
+#main-nav.nav-scrolled {
+  background: rgba(252, 244, 247, 0.92) !important;
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: 0 1px 32px rgba(142, 85, 113, 0.10);
+  border-bottom-color: rgba(212, 179, 191, 0.4) !important;
+}
+
+#main-nav.nav-scrolled .nav-logo-white {
+  display: none;
+}
+#main-nav.nav-scrolled .nav-logo-color {
+  display: block;
+}
+#main-nav.nav-scrolled .nav-link {
+  color: #54323f !important;
+}
+#main-nav.nav-scrolled .nav-link:hover {
+  color: #8e5571 !important;
+}
+#main-nav.nav-scrolled .nav-icon {
+  color: #54323f !important;
+}
+
+.nav-link.active-page {
+  color: #8e5571 !important;
+  border-bottom: 2px solid rgba(212, 160, 154, 0.95);
+  padding-bottom: 0.2rem;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.2rem;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: rgba(212, 160, 154, 0.95);
+  transition: transform 0.28s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active-page::after {
+  transform: scaleX(1);
+}
+
+/* ── Mobile Sidebar ── */
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 16, 22, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 60;
+}
+
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(85vw, 360px);
+  background: rgba(252, 244, 247, 0.97);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-left: 1px solid rgba(212, 179, 191, 0.45);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 70;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+body.menu-open .mobile-menu-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.menu-open .mobile-sidebar {
+  transform: translateX(0);
+}
+
+/* ── Inner page hero ── */
+.page-hero {
+  position: relative;
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 9999px;
+  right: -80px;
+  top: 20%;
+  background: radial-gradient(circle, rgba(245, 207, 200, 0.35), rgba(245, 207, 200, 0));
+  animation: orbFloat 9s ease-in-out infinite;
+  z-index: 1;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(20, 4, 14, 0.4) 0%, rgba(20, 4, 14, 0.14) 58%, #fcf4f7 100%);
+  z-index: 2;
+}
+
+.page-hero > * {
+  position: relative;
+  z-index: 3;
+}
+
+.page-hero-partners {
+  min-height: 78vh;
+}
+
+.page-hero-partners::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 4, 14, 0.35) 0%,
+    rgba(20, 4, 14, 0.14) 60%,
+    rgba(20, 4, 14, 0.04) 100%
+  );
+}
+
+.page-hero-partners h1,
+.page-hero-partners p {
+  text-shadow: 0 3px 18px rgba(20, 4, 14, 0.45);
+}
+
+@keyframes orbFloat {
+  0%,
+  100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+
+/* ── Glass Card Component ── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 160, 154, 0.3);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px rgba(142, 85, 113, 0.12);
+}
+
+/* ── Hero Gradient Overlay ── */
+.hero-gradient {
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 4, 14, 0.35) 0%,
+    rgba(142, 85, 113, 0.20) 55%,
+    rgba(252, 244, 247, 1) 100%
+  );
+}
+
+/* ── Text Gradient Utility ── */
+.text-gradient {
+  background: linear-gradient(to right, #8e5571, #d4a09a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Material Symbols Global Style ── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ── Hide Scrollbar ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Smooth section anchor offset ── */
+section {
+  scroll-margin-top: 96px;
+}
+
+/* ══════════════════════════════════════════════
+   HERO LOAD ANIMATIONS
+══════════════════════════════════════════════ */
+@keyframes heroZoomIn {
+  from { opacity: 0; transform: scale(1.08); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-img   { animation: heroZoomIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0s    both; }
+.hero-title { animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s  both; }
+.hero-body  { animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s  both; }
+.hero-cta   { animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s  both; }
+
+/* ── Parallax helper ── */
+.parallax-hero {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* ══════════════════════════════════════════════
+   SCROLL REVEAL SYSTEM
+══════════════════════════════════════════════ */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 0;
+  transition:
+    opacity  0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal       { transform: translateY(40px); }
+.reveal-left  { transform: translateX(-44px); }
+.reveal-right { transform: translateX(44px); }
+.reveal-scale { transform: scale(0.92); }
+
+.revealed {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Stagger delay utilities */
+.delay-100 { transition-delay: 0.10s; }
+.delay-150 { transition-delay: 0.15s; }
+.delay-200 { transition-delay: 0.20s; }
+.delay-300 { transition-delay: 0.30s; }
+.delay-400 { transition-delay: 0.40s; }
+.delay-500 { transition-delay: 0.50s; }
+.delay-600 { transition-delay: 0.60s; }
+
+/* ══════════════════════════════════════════════
+   MAGNETIC / LIFT BUTTON EFFECT
+══════════════════════════════════════════════ */
+.btn-magnetic {
+  transition:
+    transform  0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease,
+    opacity    0.2s ease;
+}
+.btn-magnetic:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 42px rgba(94, 95, 92, 0.18);
+}
+.btn-magnetic:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATED COUNTER
+══════════════════════════════════════════════ */
+.counter {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Premium micro interactions ── */
+.hover-lift {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 30px rgba(50, 32, 42, 0.14);
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 90;
+  background: linear-gradient(90deg, #8e5571, #d4a09a);
+  box-shadow: 0 0 18px rgba(142, 85, 113, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

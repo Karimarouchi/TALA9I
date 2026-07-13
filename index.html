@@ -1,0 +1,758 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taalaki - The Art of Sovereign Living</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#8e5571",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#f9e4ed",
+            "primary-fixed-dim": "#e8b8ce",
+            "on-primary-fixed": "#1c0811",
+            "on-primary-fixed-variant": "#6b3d54",
+            "primary-container": "#f9e4ed",
+            "on-primary-container": "#3d1726",
+            "secondary": "#7a5b6a",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#f3dfe8",
+            "secondary-fixed-dim": "#d4b3c3",
+            "on-secondary-fixed": "#2e1622",
+            "on-secondary-fixed-variant": "#5c4151",
+            "secondary-container": "#f3dfe8",
+            "on-secondary-container": "#2e1622",
+            "tertiary": "#9c6b5e",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#f5cfc8",
+            "tertiary-fixed-dim": "#d4a09a",
+            "on-tertiary-fixed": "#2c1510",
+            "on-tertiary-fixed-variant": "#6b3d35",
+            "tertiary-container": "#fff4f2",
+            "on-tertiary-container": "#3d1a14",
+            "background": "#fcf4f7",
+            "on-background": "#1c1016",
+            "surface": "#fcf4f7",
+            "on-surface": "#1c1016",
+            "surface-variant": "#eed4de",
+            "on-surface-variant": "#54323f",
+            "surface-bright": "#fcf4f7",
+            "surface-dim": "#e0c9d2",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f7eff3",
+            "surface-container": "#f1e7ec",
+            "surface-container-high": "#ebe0e6",
+            "surface-container-highest": "#e5dae1",
+            "outline": "#8a6675",
+            "outline-variant": "#d4b3bf",
+            "inverse-surface": "#32202a",
+            "inverse-on-surface": "#f7eff3",
+            "inverse-primary": "#e5a8c1",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "stack-md": "32px",
+            "stack-lg": "64px",
+            "margin-desktop": "80px",
+            "gutter": "32px",
+            "container-max": "1440px",
+            "unit": "8px",
+            "margin-mobile": "24px"
+          },
+          fontFamily: {
+            "headline-md": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-caps": ["Inter"],
+            "display-lg": ["Newsreader"]
+          },
+          fontSize: {
+            "headline-md": ["32px", { lineHeight: "1.3", letterSpacing: "0.01em", fontWeight: "400" }],
+            "headline-lg": ["40px", { lineHeight: "1.2", letterSpacing: "0.01em", fontWeight: "400" }],
+            "body-lg": ["18px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+            "body-md": ["16px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+            "label-caps": ["12px", { lineHeight: "1.2", letterSpacing: "0.15em", fontWeight: "600" }],
+            "display-lg": ["64px", { lineHeight: "1.1", letterSpacing: "0.02em", fontWeight: "300" }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="font-body-md text-on-surface overflow-x-hidden">
+
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       NAVIGATION
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <nav id="main-nav" class="fixed top-0 w-full z-50 border-b border-transparent">
+    <div class="flex justify-between items-center w-full px-margin-desktop py-6 max-w-container-max mx-auto">
+      <img src="LogoWhite.png" alt="Taalaki" class="nav-logo-white h-14 w-auto" />
+      <img src="logo.png" alt="Taalaki" class="nav-logo-color h-14 w-auto hidden" />
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center space-x-12">
+        <a href="index.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">Home</a>
+        <a href="about.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">About</a>
+        <a href="membership.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">Membership</a>
+        <a href="partners.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">Partners</a>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="membership.html" class="hidden lg:block bg-primary text-white px-8 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-80 active:scale-95 transition-all">Join the Circle</a>
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open navigation menu" class="md:hidden p-2 rounded-full hover:bg-white/10 transition-colors">
+          <span class="material-symbols-outlined nav-icon text-white">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Sidebar -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay md:hidden"></div>
+    <aside id="mobile-menu" class="mobile-sidebar md:hidden" aria-hidden="true">
+      <div class="flex items-center justify-between pb-6 border-b border-outline-variant/30">
+        <img src="logo.png" alt="Taalaki" class="h-10 w-auto" />
+        <button id="mobile-menu-close" aria-label="Close navigation menu" class="p-2 rounded-full hover:bg-black/5 transition-colors">
+          <span class="material-symbols-outlined text-on-surface">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col py-8 gap-5">
+        <a href="index.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">Home</a>
+        <a href="about.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">About</a>
+        <a href="membership.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">Membership</a>
+        <a href="partners.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">Partners</a>
+      </div>
+      <a href="membership.html" class="mt-auto bg-primary text-white px-8 py-3 rounded-full font-label-caps text-label-caps tracking-widest text-center hover:opacity-80 transition-all">Join the Circle</a>
+    </aside>
+  </nav>
+
+  <main>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         HERO SECTION
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <section class="relative h-screen flex items-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="hero.png" alt="Hero Background" class="w-full h-full object-cover hero-img parallax-hero" />
+        <div class="absolute inset-0 hero-gradient"></div>
+      </div>
+      <div class="relative z-10 px-margin-desktop max-w-container-max mx-auto w-full grid grid-cols-12 gap-gutter">
+        <div class="col-span-12 lg:col-span-8 flex flex-col justify-center">
+          <h1 class="font-display-lg text-display-lg text-white mb-6 leading-tight hero-title">
+            The Art of <br /><span class="italic" style="color: #f5cfc8;">Sovereign Living.</span>
+          </h1>
+          <p class="font-body-lg text-body-lg text-white/80 max-w-xl mb-10 leading-relaxed hero-body">
+            Curating the trajectory of feminine ambition. A sanctuary for high-achieving women to master financial sovereignty, strategic entrepreneurship, and refined personal growth.
+          </p>
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 hero-cta">
+            <a href="#membership" class="bg-primary text-white px-10 py-4 rounded-full font-label-caps text-label-caps tracking-widest hover:shadow-xl hover:bg-opacity-90 transition-all btn-magnetic">Begin Your Journey</a>
+            <a href="#growth" class="font-label-caps text-label-caps border-b border-white/60 text-white/90 pb-1 hover:text-white hover:border-white transition-all">Explore The Atelier</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         PILLARS OF EXCELLENCE (Bento Grid)
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <section id="business" class="py-stack-lg px-margin-desktop max-w-container-max mx-auto">
+      <div class="text-center mb-24">
+        <span class="font-label-caps text-label-caps text-tertiary tracking-[0.3em] uppercase reveal">The Pillars of Excellence</span>
+        <h2 class="font-headline-lg text-headline-lg text-primary mt-4 reveal delay-150">Curated Mastery</h2>
+      </div>
+
+      <div class="grid grid-cols-12 gap-gutter">
+        <!-- Personal Growth -->
+        <div class="col-span-12 md:col-span-7 glass-card rounded-[32px] p-12 flex flex-col justify-between h-[500px] group overflow-hidden relative reveal delay-100">
+          <div>
+            <span class="inline-block px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-[10px] mb-6">PERSONAL GROWTH</span>
+            <h3 class="font-headline-md text-headline-md text-primary mb-4">Mindset Architect</h3>
+            <p class="font-body-md text-on-surface-variant max-w-md">Developing the mental resilience and intellectual grace required to lead at the highest echelons of society and business.</p>
+          </div>
+          <div class="relative">
+            <a href="#growth" class="flex items-center gap-2 font-label-caps text-label-caps text-tertiary group-hover:gap-4 transition-all">
+              ENTER THE ARCHIVE <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
+          <div class="absolute -right-20 -bottom-20 opacity-10 group-hover:opacity-20 transition-opacity">
+            <span class="material-symbols-outlined text-[300px]" style="font-variation-settings: 'FILL' 0;">psychology</span>
+          </div>
+        </div>
+
+        <!-- Investment -->
+        <div class="col-span-12 md:col-span-5 bg-surface-container-low rounded-[32px] p-12 flex flex-col justify-between h-[500px] border border-outline-variant/30 reveal delay-300">
+          <div>
+            <span class="inline-block px-4 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-[10px] mb-6">INVESTMENT</span>
+            <h3 class="font-headline-md text-headline-md text-primary mb-4">Sovereign Wealth</h3>
+            <p class="font-body-md text-on-surface-variant">Strategic capital allocation and wealth preservation strategies for the modern matriarch.</p>
+          </div>
+          <div class="w-full h-48 mt-8 rounded-2xl overflow-hidden shadow-sm">
+            <img src="images/about-team.jpg" alt="Wealth management" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <!-- Business Entrepreneurship -->
+        <div class="col-span-12 mt-8 glass-card rounded-[32px] p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal delay-100">
+          <div class="relative h-[400px] rounded-2xl overflow-hidden">
+            <img src="images/membership-session.jpeg" alt="Business environment" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <span class="inline-block px-4 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-[10px] mb-6">BUSINESS</span>
+            <h3 class="font-headline-lg text-headline-lg text-primary mb-6">The Entrepreneurial Atelier</h3>
+            <p class="font-body-lg text-on-surface-variant mb-8 leading-relaxed">Transforming vision into institutional value. We provide the blueprints for building legacy businesses that command respect and deliver impact.</p>
+            <button class="border border-tertiary-fixed-dim text-tertiary px-8 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:bg-tertiary-fixed-dim/10 transition-all">Explore Strategies</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         THE GROWTH HUB
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <section id="growth" class="py-stack-lg bg-surface-container-low">
+      <!-- Hero Intro -->
+      <div class="relative px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+        <div class="absolute inset-0 z-0 overflow-hidden opacity-20 rounded-[40px]">
+          <img src="images/partners-women.jpg" alt="" class="w-full h-full object-cover blur-xl" />
+        </div>
+        <div class="relative z-10 max-w-2xl">
+          <h2 class="font-display-lg text-display-lg text-primary mb-stack-md reveal-left">The Growth Hub</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-md leading-relaxed reveal-left delay-150">
+            A curated intellectual sanctuary for the sovereign woman. Refine your command of mindset, strategy, and wealth through our master-led workshops.
+          </p>
+          <div class="flex flex-wrap gap-3 reveal-left delay-300">
+            <span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full font-label-caps text-label-caps">Mindset Coaching</span>
+            <span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full font-label-caps text-label-caps">Business Strategy</span>
+            <span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full font-label-caps text-label-caps">Private Wealth</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Library Bento Grid -->
+      <div class="px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+        <div class="grid grid-cols-12 gap-gutter">
+
+          <!-- Signature Masterclass -->
+          <div class="col-span-12 lg:col-span-8 group relative overflow-hidden glass-card rounded-[32px] p-10 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 reveal delay-100">
+            <div class="flex flex-col md:flex-row gap-8">
+              <div class="flex-1 space-y-6">
+                <span class="text-tertiary font-label-caps tracking-widest uppercase">Signature Masterclass</span>
+                <h3 class="font-headline-lg text-headline-lg text-primary">The Architecture of Sovereign Wealth</h3>
+                <p class="font-body-md text-on-surface-variant">Deep-dive into multi-generational asset protection and refined investment strategies tailored for the modern matriarch.</p>
+                <button class="flex items-center gap-2 font-label-caps text-primary border-b border-primary pb-1 group-hover:gap-4 transition-all">
+                  Begin Learning <span class="material-symbols-outlined">trending_flat</span>
+                </button>
+              </div>
+              <div class="flex-1 h-64 md:h-auto rounded-2xl overflow-hidden">
+                <img src="images/about-founder.jpeg" alt="" class="w-full h-full object-cover grayscale-[0.3] group-hover:scale-105 transition-transform duration-700" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Sessions Widget -->
+          <div class="col-span-12 lg:col-span-4 glass-card rounded-[32px] p-8 border-tertiary-fixed-dim/40 reveal delay-300">
+            <h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-3">
+              <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+              Live Sessions
+            </h3>
+            <div class="space-y-6">
+              <div class="flex gap-4 items-start p-4 rounded-2xl hover:bg-white/40 transition-colors">
+                <div class="text-center bg-tertiary-fixed-dim rounded-xl p-2 min-w-[50px]">
+                  <div class="font-label-caps text-[10px] text-on-tertiary-fixed-variant">OCT</div>
+                  <div class="font-headline-md text-xl text-on-tertiary-fixed leading-tight">12</div>
+                </div>
+                <div>
+                  <h4 class="font-body-md font-bold text-primary">Emotional Intelligence in Leadership</h4>
+                  <p class="text-label-caps text-on-surface-variant">With Dr. Amira K. - 18:00 GST</p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start p-4 rounded-2xl hover:bg-white/40 transition-colors">
+                <div class="text-center bg-tertiary-fixed-dim rounded-xl p-2 min-w-[50px]">
+                  <div class="font-label-caps text-[10px] text-on-tertiary-fixed-variant">OCT</div>
+                  <div class="font-headline-md text-xl text-on-tertiary-fixed leading-tight">15</div>
+                </div>
+                <div>
+                  <h4 class="font-body-md font-bold text-primary">Strategic Exit Planning</h4>
+                  <p class="text-label-caps text-on-surface-variant">Roundtable Discussion - 14:00 GST</p>
+                </div>
+              </div>
+              <button class="w-full mt-4 py-4 border border-tertiary-fixed-dim rounded-xl font-label-caps text-label-caps hover:bg-tertiary-fixed-dim transition-all">
+                View Full Calendar
+              </button>
+            </div>
+          </div>
+
+          <!-- Course Cards Row -->
+          <div class="col-span-12 md:col-span-6 lg:col-span-4 group glass-card rounded-[32px] overflow-hidden transition-all duration-500 hover:shadow-xl reveal delay-100">
+            <div class="h-64 overflow-hidden">
+              <img src="images/membership-community.jpeg" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            </div>
+            <div class="p-8">
+              <span class="text-tertiary font-label-caps text-[10px] tracking-widest uppercase">Mindset Coaching</span>
+              <h4 class="font-headline-md text-headline-md mt-2 mb-4">The Stoic Executive</h4>
+              <p class="font-body-md text-on-surface-variant line-clamp-2">Mastering emotional equilibrium in high-stakes environments.</p>
+            </div>
+          </div>
+
+          <div class="col-span-12 md:col-span-6 lg:col-span-4 group glass-card rounded-[32px] overflow-hidden transition-all duration-500 hover:shadow-xl reveal delay-200">
+            <div class="h-64 overflow-hidden">
+              <img src="images/partners-event.jpeg" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            </div>
+            <div class="p-8">
+              <span class="text-tertiary font-label-caps text-[10px] tracking-widest uppercase">Business Strategy</span>
+              <h4 class="font-headline-md text-headline-md mt-2 mb-4">Boardroom Mastery</h4>
+              <p class="font-body-md text-on-surface-variant line-clamp-2">Navigating corporate politics and high-level negotiation.</p>
+            </div>
+          </div>
+
+          <div class="col-span-12 md:col-span-6 lg:col-span-4 group glass-card rounded-[32px] overflow-hidden transition-all duration-500 hover:shadow-xl reveal delay-300">
+            <div class="h-64 overflow-hidden">
+              <img src="images/story-01.png" alt="" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            </div>
+            <div class="p-8">
+              <span class="text-tertiary font-label-caps text-[10px] tracking-widest uppercase">Private Wealth</span>
+              <h4 class="font-headline-md text-headline-md mt-2 mb-4">Legacy Planning</h4>
+              <p class="font-body-md text-on-surface-variant line-clamp-2">The essential guide to trust structures and family governance.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         MENTORSHIP CIRCLE
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <section id="mentorship" class="py-stack-lg px-margin-desktop max-w-container-max mx-auto space-y-stack-lg">
+
+      <!-- The Mentors Hero -->
+      <div class="grid grid-cols-12 gap-gutter items-center">
+        <div class="col-span-12 lg:col-span-5 space-y-stack-md">
+          <h2 class="font-display-lg text-display-lg text-primary reveal-left">The Mentors</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md reveal-left delay-150">
+            Access the quiet brilliance of industry matriarchs. Our mentors are women who have navigated the heights of global enterprise with sovereign grace.
+          </p>
+          <div class="flex gap-4">
+            <span class="material-symbols-outlined text-tertiary-fixed-dim" style="font-size: 40px;">auto_awesome</span>
+            <p class="font-label-caps text-on-tertiary-fixed-variant leading-relaxed">Curated for<br />Ambition &amp; Authority</p>
+          </div>
+        </div>
+        <div class="col-span-12 lg:col-span-7 grid grid-cols-2 gap-4 reveal-right delay-200">
+          <div class="h-[500px] rounded-[32px] overflow-hidden relative group">
+            <img src="images/about-founder.jpeg" alt="Mentor Profile" class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-700" />
+            <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/60 to-transparent text-white">
+              <p class="font-label-caps opacity-80">Strategic Finance</p>
+              <p class="font-headline-md">Dr. Laila Al-Masri</p>
+            </div>
+          </div>
+          <div class="h-[500px] rounded-[32px] mt-12 overflow-hidden relative group">
+            <img src="images/about-team.jpg" alt="Mentor Profile" class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 transition-all duration-700" />
+            <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/60 to-transparent text-white">
+              <p class="font-label-caps opacity-80">Corporate Diplomacy</p>
+              <p class="font-headline-md">Sana El-Khoury</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mentorship Circles -->
+      <div class="space-y-stack-md pt-stack-lg">
+        <div class="flex justify-between items-end">
+          <h2 class="font-headline-lg text-headline-lg text-primary reveal">Mentorship Circles</h2>
+          <a href="#" class="font-label-caps text-tertiary border-b border-tertiary pb-1 reveal delay-200">Explore All Circles</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <div class="glass-card p-margin-mobile rounded-[32px] space-y-6 hover:-translate-y-2 transition-transform duration-500 reveal delay-100">
+            <div class="flex justify-between">
+              <span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-label-caps">Leadership</span>
+              <span class="material-symbols-outlined text-primary opacity-40">lock</span>
+            </div>
+            <h3 class="font-headline-md text-primary">Sovereign Authority: The Executive Presence</h3>
+            <p class="text-on-surface-variant font-body-md">A 4-week immersion into the psychology of command and graceful influence in the boardroom.</p>
+            <div class="pt-4 border-t border-white/20 flex items-center gap-4">
+              <div class="flex -space-x-3">
+                <div class="w-8 h-8 rounded-full bg-primary-fixed border-2 border-surface"></div>
+                <div class="w-8 h-8 rounded-full bg-secondary-fixed border-2 border-surface"></div>
+                <div class="w-8 h-8 rounded-full bg-tertiary-fixed border-2 border-surface"></div>
+              </div>
+              <span class="font-label-caps text-on-surface-variant">12 Members Enrolled</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-margin-mobile rounded-[32px] space-y-6 hover:-translate-y-2 transition-transform duration-500 reveal delay-200">
+            <div class="flex justify-between">
+              <span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-label-caps">Finance</span>
+              <span class="material-symbols-outlined text-primary opacity-40">event</span>
+            </div>
+            <h3 class="font-headline-md text-primary">Private Wealth &amp; Legacy Planning</h3>
+            <p class="text-on-surface-variant font-body-md">Strategies for generational wealth preservation tailored to the modern Arab estate.</p>
+            <div class="pt-4 border-t border-white/20 flex items-center gap-4">
+              <span class="font-label-caps text-tertiary-fixed-dim">Starts Oct 15</span>
+              <span class="font-label-caps text-on-surface-variant">- 5 Seats Left</span>
+            </div>
+          </div>
+
+          <div class="glass-card p-margin-mobile rounded-[32px] space-y-6 hover:-translate-y-2 transition-transform duration-500 reveal delay-300">
+            <div class="flex justify-between">
+              <span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-label-caps">Wellness</span>
+              <span class="material-symbols-outlined text-primary opacity-40">spa</span>
+            </div>
+            <h3 class="font-headline-md text-primary">The High-Performance Equilibrium</h3>
+            <p class="text-on-surface-variant font-body-md">Balancing aggressive career scaling with personal vitality and spiritual centeredness.</p>
+            <div class="pt-4 border-t border-white/20 flex items-center gap-4">
+              <span class="font-label-caps text-on-surface-variant">Waitlist Open</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Collective -->
+      <div class="py-stack-lg">
+        <div class="grid grid-cols-12 gap-gutter items-center">
+          <div class="col-span-12 lg:col-span-6 overflow-hidden rounded-[32px] h-[600px] reveal-left">
+            <img src="images/membership-community.jpeg" alt="The Collective Gathering" class="w-full h-full object-cover" />
+          </div>
+          <div class="col-span-12 lg:col-span-5 lg:col-start-8 space-y-stack-md">
+            <h2 class="font-display-lg text-display-lg text-primary reveal-right">The Collective</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant reveal-right delay-150">
+              Join a curated network of over 5,000 ambitious Arab women across the globe. From Dubai to New York, our members represent the pinnacle of female leadership.
+            </p>
+            <div class="grid grid-cols-2 gap-gutter pt-4">
+              <div class="reveal-right delay-300">
+                <p class="font-headline-md text-tertiary"><span class="counter" data-target="12" data-suffix="+">12+</span></p>
+                <p class="font-label-caps text-on-surface-variant">Global Hubs</p>
+              </div>
+              <div class="reveal-right delay-400">
+                <p class="font-headline-md text-tertiary"><span class="counter" data-target="450">450</span></p>
+                <p class="font-label-caps text-on-surface-variant">Daily Mentorships</p>
+              </div>
+            </div>
+            <a href="#membership" class="block w-full py-5 border border-primary text-primary rounded-full font-label-caps text-center hover:bg-primary hover:text-white transition-all duration-300">Apply for Membership</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Concierge Access -->
+      <div class="glass-card rounded-[32px] p-stack-lg text-center relative overflow-hidden reveal-scale">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-tertiary-fixed/20 to-transparent pointer-events-none"></div>
+        <div class="max-w-2xl mx-auto space-y-stack-md relative z-10">
+          <span class="material-symbols-outlined text-primary" style="font-size: 48px; font-variation-settings: 'FILL' 1;">support_agent</span>
+          <h2 class="font-headline-lg text-headline-lg text-primary">Direct Concierge Access</h2>
+          <p class="font-body-lg text-on-surface-variant">
+            Premium members enjoy 24/7 direct access to our mentorship concierge. We facilitate private introductions, bespoke career coaching, and invitation-only event access.
+          </p>
+          <div class="pt-stack-md">
+            <button class="bg-tertiary-fixed text-on-tertiary-fixed px-12 py-5 rounded-full font-label-caps hover:shadow-xl transition-all">
+              Connect with Concierge
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         MEMBERSHIP TIERS
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <section id="membership" class="py-stack-lg bg-surface-container-low">
+      <div class="px-margin-desktop max-w-container-max mx-auto">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-stack-lg">
+          <span class="font-label-caps text-tertiary-fixed-dim mb-4 block reveal">The Art of Sovereign Living</span>
+          <h2 class="font-display-lg text-display-lg text-on-surface mb-6 italic reveal delay-150">A Sacred Invitation</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant reveal delay-300">Elevate your influence and nurture your legacy within a community built for the modern Arab woman of command.</p>
+        </div>
+
+        <!-- Pricing Tiers -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-start">
+
+          <!-- The Circle -->
+          <div class="glass-card rounded-[32px] p-10 flex flex-col h-full transition-transform duration-500 hover:-translate-y-2 reveal delay-100">
+            <div class="mb-8">
+              <h3 class="font-headline-md text-headline-md text-primary mb-2">The Circle</h3>
+              <p class="font-label-caps text-on-surface-variant/60">Community &amp; Insight</p>
+            </div>
+            <div class="mb-10">
+              <span class="font-display-lg text-headline-lg">$1,200</span>
+              <span class="font-label-caps text-on-surface-variant/60 ml-2">Annually</span>
+            </div>
+            <ul class="space-y-6 flex-grow">
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">auto_awesome</span>
+                <span class="font-body-md">Monthly Digital Editorial Access</span>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">diversity_3</span>
+                <span class="font-body-md">Community Networking Circles</span>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">cast_for_education</span>
+                <span class="font-body-md">Weekly Masterclasses</span>
+              </li>
+            </ul>
+            <button class="mt-12 w-full bg-tertiary-fixed text-on-tertiary-fixed py-4 rounded-full font-label-caps tracking-widest hover:opacity-90 transition-all">Join Now</button>
+          </div>
+
+          <!-- The Atelier (Featured) -->
+          <div class="glass-card rounded-[32px] p-10 flex flex-col h-full shadow-[0_20px_50px_rgba(214,195,179,0.15)] relative scale-105 z-10 overflow-hidden border border-tertiary-fixed-dim/50 reveal delay-200">
+            <div class="absolute top-0 right-0 bg-tertiary-fixed text-on-tertiary-fixed font-label-caps px-6 py-2 rounded-bl-3xl">Most Preferred</div>
+            <div class="mb-8">
+              <h3 class="font-headline-md text-headline-md text-primary mb-2">The Atelier</h3>
+              <p class="font-label-caps text-on-surface-variant/60">Curation &amp; Strategy</p>
+            </div>
+            <div class="mb-10">
+              <span class="font-display-lg text-headline-lg">$4,500</span>
+              <span class="font-label-caps text-on-surface-variant/60 ml-2">Annually</span>
+            </div>
+            <ul class="space-y-6 flex-grow">
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">account_balance</span>
+                <span class="font-body-md font-semibold">Private Wealth Workshops</span>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">celebration</span>
+                <span class="font-body-md">Biannual Regional Retreats</span>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">verified</span>
+                <span class="font-body-md">Personal Branding Consultation</span>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">diamond</span>
+                <span class="font-body-md">All 'Circle' Benefits Included</span>
+              </li>
+            </ul>
+            <button class="mt-12 w-full bg-tertiary-fixed text-on-tertiary-fixed py-4 rounded-full font-label-caps tracking-widest hover:shadow-lg transition-all ring-1 ring-tertiary-fixed-dim">Join Now</button>
+          </div>
+
+          <!-- The Sovereign -->
+          <div class="glass-card rounded-[32px] p-10 flex flex-col h-full transition-transform duration-500 hover:-translate-y-2 reveal delay-300">
+            <div class="mb-8">
+              <h3 class="font-headline-md text-headline-md text-primary mb-2">The Sovereign</h3>
+              <p class="font-label-caps text-on-surface-variant/60">Legacy &amp; Command</p>
+            </div>
+            <div class="mb-10">
+              <span class="font-display-lg text-headline-lg">$12,000</span>
+              <span class="font-label-caps text-on-surface-variant/60 ml-2">Annually</span>
+            </div>
+            <ul class="space-y-6 flex-grow">
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">flight_takeoff</span>
+                <span class="font-body-md">Global Luxury Concierge Access</span>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">star_outline</span>
+                <span class="font-body-md">Bespoke Mentorship with Founders</span>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim">hotel</span>
+                <span class="font-body-md">Unlimited Access to The Atelier Suites</span>
+              </li>
+            </ul>
+            <button class="mt-12 w-full bg-tertiary-fixed text-on-tertiary-fixed py-4 rounded-full font-label-caps tracking-widest hover:opacity-90 transition-all">Join Now</button>
+          </div>
+        </div>
+
+        <!-- Atmosphere Image -->
+        <div class="mt-stack-lg grid grid-cols-12 gap-gutter items-center">
+          <div class="col-span-12 md:col-span-7 rounded-[40px] overflow-hidden aspect-video shadow-2xl">
+            <img src="images/story-05.png" alt="Luxury interior" class="w-full h-full object-cover" />
+          </div>
+          <div class="col-span-12 md:col-span-5 pl-0 md:pl-8">
+            <h3 class="font-headline-lg text-headline-lg text-on-surface mb-6">Beyond Membership</h3>
+            <p class="font-body-md text-on-surface-variant mb-8 leading-relaxed">
+              Taalaki is not merely a platform; it is a sanctuary for the woman who has mastered her craft and now seeks to master her soul. Every interaction is curated to respect your time and amplify your impact.
+            </p>
+            <div class="border-l-2 border-tertiary-fixed-dim pl-6 py-2">
+              <p class="italic font-body-lg text-on-surface">"In the presence of greatness, we find the courage to be ourselves."</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         SUCCESS STORIES (Slider)
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <section class="py-stack-lg overflow-hidden">
+      <div class="px-margin-desktop max-w-container-max mx-auto">
+        <div class="flex justify-between items-end mb-16">
+          <div>
+            <span class="font-label-caps text-label-caps text-tertiary tracking-[0.3em] uppercase reveal">Voices of the Circle</span>
+            <h2 class="font-headline-lg text-headline-lg text-primary mt-4 reveal delay-150">Success Stories</h2>
+          </div>
+          <div class="flex gap-4">
+            <button id="stories-prev" class="w-12 h-12 rounded-full border border-tertiary-fixed-dim flex items-center justify-center text-primary hover:bg-tertiary-fixed transition-colors">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button id="stories-next" class="w-12 h-12 rounded-full border border-tertiary-fixed-dim flex items-center justify-center text-primary hover:bg-tertiary-fixed transition-colors">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stories-track flex gap-gutter overflow-x-auto pb-10 no-scrollbar">
+          <div class="story-card min-w-[400px] h-[600px] relative group overflow-hidden rounded-[40px] flex-shrink-0">
+            <img src="images/feedback-01.png" alt="Founder Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-10 text-on-primary">
+              <span class="font-label-caps text-[10px] mb-2 tracking-[0.2em]">FOUNDER &amp; PHILANTHROPIST</span>
+              <h4 class="font-headline-md text-headline-md mb-4">Laila Al-Saud</h4>
+              <p class="font-body-md opacity-80 line-clamp-3">"Taalaki provided the strategic framework I needed to scale my venture while maintaining the balance that defines my life."</p>
+              <div class="h-1 w-0 bg-tertiary-fixed mt-6 group-hover:w-full transition-all duration-500"></div>
+            </div>
+          </div>
+
+          <div class="story-card min-w-[400px] h-[600px] relative group overflow-hidden rounded-[40px] flex-shrink-0">
+            <img src="images/feedback-02.png" alt="Executive Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-10 text-on-primary">
+              <span class="font-label-caps text-[10px] mb-2 tracking-[0.2em]">INVESTMENT STRATEGIST</span>
+              <h4 class="font-headline-md text-headline-md mb-4">Mona Mansour</h4>
+              <p class="font-body-md opacity-80 line-clamp-3">"Wealth is a tool for freedom. Through the Circle, I've connected with peers who understand the unique responsibilities of leadership."</p>
+              <div class="h-1 w-0 bg-tertiary-fixed mt-6 group-hover:w-full transition-all duration-500"></div>
+            </div>
+          </div>
+
+          <div class="story-card min-w-[400px] h-[600px] relative group overflow-hidden rounded-[40px] flex-shrink-0">
+            <img src="images/partners-network.png" alt="Artist Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-10 text-on-primary">
+              <span class="font-label-caps text-[10px] mb-2 tracking-[0.2em]">CREATIVE DIRECTOR</span>
+              <h4 class="font-headline-md text-headline-md mb-4">Farrah Hadid</h4>
+              <p class="font-body-md opacity-80 line-clamp-3">"The mentorship programs here are unlike anything else - personal, profound, and deeply effective for growth."</p>
+              <div class="h-1 w-0 bg-tertiary-fixed mt-6 group-hover:w-full transition-all duration-500"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         NEWSLETTER
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <section class="py-stack-lg bg-surface-container-low">
+      <div class="px-margin-desktop max-w-container-max mx-auto text-center">
+        <div class="max-w-3xl mx-auto space-y-8 glass-card rounded-[48px] p-16 reveal-scale">
+          <span class="font-label-caps tracking-widest text-primary">THE WEEKLY WISDOM</span>
+          <h2 class="font-headline-lg text-headline-lg">Cultivating Excellence.</h2>
+          <p class="font-body-lg text-on-surface-variant">Join 5,000+ women receiving weekly insights on leadership, wealth, and soft power.</p>
+          <form class="newsletter-form flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+            <input type="email" placeholder="Email Address" class="flex-1 bg-transparent border-b border-outline py-3 focus:outline-none focus:border-tertiary-fixed-dim transition-colors" required />
+            <button type="submit" class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-caps hover:opacity-90 transition-opacity">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+        <!-- CTA - JOIN THE CIRCLE -->
+    <section class="py-stack-lg px-margin-desktop bg-surface relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none flex items-center justify-end">
+        <span class="material-symbols-outlined text-[600px] text-tertiary-fixed-dim">all_inclusive</span>
+      </div>
+      <div class="max-w-[800px] mx-auto text-center relative z-10 py-24 glass-card rounded-[40px] px-12 border border-tertiary-fixed-dim/20 shadow-xl reveal-scale">
+        <span class="font-label-caps text-label-caps text-tertiary tracking-[0.4em] uppercase mb-8 block">Exclusive Membership</span>
+        <h2 class="font-headline-lg text-headline-lg text-primary mb-8">Elevate Your Existence.</h2>
+        <p class="font-body-lg text-on-surface-variant mb-12">
+          Access our proprietary curriculum, private networking events, and the concierge mentorship service designed for the woman who settles for nothing less than excellence.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+          <a href="#membership" class="w-full sm:w-auto bg-tertiary-fixed text-on-tertiary-fixed px-12 py-4 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all shadow-lg text-center btn-magnetic">JOIN THE CIRCLE</a>
+          <button class="w-full sm:w-auto px-12 py-4 rounded-full font-label-caps text-label-caps border border-primary text-primary tracking-widest hover:bg-primary hover:text-white transition-all">INQUIRE PRIVATELY</button>
+        </div>
+        <p class="mt-12 font-label-caps text-[10px] text-on-surface-variant/60">MEMBERSHIP BY APPLICATION ONLY. CURRENT WAITLIST: 4 WEEKS.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       FOOTER
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <footer class="bg-gradient-to-b from-surface to-surface-container-high rounded-t-xl">
+    <div class="grid grid-cols-12 gap-gutter px-margin-desktop py-stack-lg w-full max-w-container-max mx-auto">
+
+      <!-- Brand -->
+      <div class="col-span-12 lg:col-span-4 mb-12 lg:mb-0">
+        <span class="text-headline-lg font-headline-lg text-primary block mb-6">Taalaki</span>
+        <p class="font-body-md text-on-surface-variant max-w-xs mb-8">The curated sanctuary for the modern Arab woman's pursuit of excellence and sovereign wealth.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-primary hover:text-tertiary transition-colors"><span class="material-symbols-outlined">public</span></a>
+          <a href="#" class="text-primary hover:text-tertiary transition-colors"><span class="material-symbols-outlined">hub</span></a>
+          <a href="#" class="text-primary hover:text-tertiary transition-colors"><span class="material-symbols-outlined">alternate_email</span></a>
+        </div>
+      </div>
+
+      <!-- Ecosystem -->
+      <div class="col-span-6 lg:col-span-2">
+        <h4 class="font-label-caps text-label-caps text-primary mb-8 tracking-widest">ECOSYSTEM</h4>
+        <ul class="space-y-4">
+          <li><a href="#growth" class="font-body-md text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all inline-block">Editorial</a></li>
+          <li><a href="#business" class="font-body-md text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all inline-block">The Atelier</a></li>
+          <li><a href="#membership" class="font-body-md text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all inline-block">Private Wealth</a></li>
+          <li><a href="#mentorship" class="font-body-md text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all inline-block">Mentorship</a></li>
+        </ul>
+      </div>
+
+      <!-- Concierge -->
+      <div class="col-span-6 lg:col-span-2">
+        <h4 class="font-label-caps text-label-caps text-primary mb-8 tracking-widest">CONCIERGE</h4>
+        <ul class="space-y-4">
+          <li><a href="#" class="font-body-md text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all inline-block">Contact Concierge</a></li>
+          <li><a href="#" class="font-body-md text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all inline-block">Member Portal</a></li>
+          <li><a href="#" class="font-body-md text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all inline-block">Press Inquiries</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-span-12 lg:col-span-4 mt-12 lg:mt-0">
+        <h4 class="font-label-caps text-label-caps text-primary mb-8 tracking-widest">WEEKLY WISDOM</h4>
+        <p class="font-body-md text-on-surface-variant mb-6">Receive curated insights on leadership and investment directly to your inbox.</p>
+        <form class="newsletter-form flex">
+          <input type="email" placeholder="Email Address" class="bg-surface-container border-0 border-b border-outline text-on-surface w-full px-0 py-3 focus:ring-0 focus:border-tertiary transition-colors" required />
+          <button type="submit" class="ml-4 text-primary hover:text-tertiary transition-colors">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="col-span-12 pt-stack-md mt-stack-md border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="font-label-caps text-[10px] text-on-surface-variant/60">Copyright 2024 Taalaki. The Art of Sovereign Living.</p>
+        <div class="flex gap-8">
+          <a href="#" class="font-label-caps text-[10px] text-on-surface-variant/60 hover:text-primary">Privacy Policy</a>
+          <a href="#" class="font-label-caps text-[10px] text-on-surface-variant/60 hover:text-primary">Terms of Service</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+

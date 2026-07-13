@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taalaki Membership</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#8e5571",
+            "on-primary": "#ffffff",
+            "secondary": "#7a5b6a",
+            "tertiary": "#9c6b5e",
+            "background": "#fcf4f7",
+            "surface": "#fcf4f7",
+            "on-surface": "#1c1016",
+            "on-surface-variant": "#54323f",
+            "outline-variant": "#d4b3bf"
+          },
+          spacing: {
+            "margin-desktop": "80px",
+            "margin-mobile": "24px",
+            "container-max": "1440px"
+          },
+          fontFamily: {
+            "headline-lg": ["Newsreader"],
+            "body-md": ["Inter"],
+            "label-caps": ["Inter"]
+          },
+          fontSize: {
+            "headline-lg": ["40px", { lineHeight: "1.2", letterSpacing: "0.01em", fontWeight: "400" }],
+            "body-md": ["16px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+            "label-caps": ["12px", { lineHeight: "1.2", letterSpacing: "0.15em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="font-body-md text-on-surface overflow-x-hidden">
+  <nav id="main-nav" class="fixed top-0 w-full z-50 border-b border-transparent">
+    <div class="flex justify-between items-center w-full px-margin-desktop py-6 max-w-container-max mx-auto">
+      <img src="LogoWhite.png" alt="Taalaki" class="nav-logo-white h-14 w-auto" />
+      <img src="logo.png" alt="Taalaki" class="nav-logo-color h-14 w-auto hidden" />
+
+      <div class="hidden md:flex items-center space-x-12">
+        <a href="index.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">Home</a>
+        <a href="about.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">About</a>
+        <a href="membership.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">Membership</a>
+        <a href="partners.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">Partners</a>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="membership.html" class="hidden lg:block bg-primary text-white px-8 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-80 active:scale-95 transition-all">Join the Circle</a>
+        <button id="mobile-menu-btn" aria-label="Open navigation menu" class="md:hidden p-2 rounded-full hover:bg-white/10 transition-colors">
+          <span class="material-symbols-outlined nav-icon text-white">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay md:hidden"></div>
+    <aside id="mobile-menu" class="mobile-sidebar md:hidden" aria-hidden="true">
+      <div class="flex items-center justify-between pb-6 border-b border-outline-variant/30">
+        <img src="logo.png" alt="Taalaki" class="h-10 w-auto" />
+        <button id="mobile-menu-close" aria-label="Close navigation menu" class="p-2 rounded-full hover:bg-black/5 transition-colors">
+          <span class="material-symbols-outlined text-on-surface">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col py-8 gap-5">
+        <a href="index.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">Home</a>
+        <a href="about.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">About</a>
+        <a href="membership.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">Membership</a>
+        <a href="partners.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">Partners</a>
+      </div>
+      <a href="membership.html" class="mt-auto bg-primary text-white px-8 py-3 rounded-full font-label-caps text-label-caps tracking-widest text-center hover:opacity-80 transition-all">Join the Circle</a>
+    </aside>
+  </nav>
+
+  <main>
+    <section class="page-hero overflow-hidden">
+      <img src="images/membership-hero.jpeg" alt="Membership cover" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="relative z-10 max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop pt-36 pb-24">
+        <p class="font-label-caps text-label-caps text-white/80 mb-5">Taalaki Membership</p>
+        <h1 class="font-headline-lg text-headline-lg text-white max-w-3xl">Your private circle for strategic growth, accountability, and measurable progress.</h1>
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="font-headline-lg text-headline-lg text-primary mb-6">What You Get</h2>
+          <ul class="space-y-3 text-on-surface-variant">
+            <li>Weekly live mentorship sessions focused on mindset, business, and financial execution.</li>
+            <li>Structured implementation roadmaps so your goals become trackable milestones.</li>
+            <li>A curated network of women committed to growth, support, and high standards.</li>
+            <li>Practical frameworks to strengthen confidence, communication, and leadership.</li>
+          </ul>
+        </div>
+        <img src="images/membership-session.jpeg" alt="Live membership session" class="rounded-3xl shadow-xl w-full h-[420px] object-cover" />
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-24">
+      <div class="grid md:grid-cols-2 gap-8 items-center bg-white/70 border border-outline-variant/40 rounded-3xl p-8 md:p-12">
+        <img src="images/membership-community.jpeg" alt="Women in the community" class="rounded-2xl w-full h-[320px] object-cover" />
+        <div>
+          <h3 class="font-headline-lg text-headline-lg text-primary mb-5">Commitment Policy</h3>
+          <p class="text-on-surface-variant mb-4">We guarantee meaningful progress when members apply the strategies and insights shared inside the membership.</p>
+          <p class="text-on-surface-variant mb-4">To get results, we require full commitment to implementation, active attendance, and engagement with the community.</p>
+          <p class="text-on-surface-variant">Membership fees are non-refundable and non-exchangeable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-24">
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-8">Membership Paths</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white/75 border border-outline-variant/40 rounded-2xl p-7 flex flex-col">
+          <h3 class="text-xl text-primary mb-2">The Circle</h3>
+          <p class="text-on-surface-variant mb-5">For foundational growth and weekly momentum.</p>
+          <p class="text-3xl text-primary mb-5">$1,200<span class="text-sm text-on-surface-variant">/year</span></p>
+          <ul class="text-on-surface-variant space-y-2 mb-7">
+            <li>Weekly live class</li>
+            <li>Community room access</li>
+            <li>Monthly action templates</li>
+          </ul>
+          <a href="#" class="mt-auto text-center bg-primary text-white px-6 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all">Choose Circle</a>
+        </div>
+
+        <div class="bg-primary text-white border border-primary rounded-2xl p-7 flex flex-col shadow-xl">
+          <p class="font-label-caps mb-2 opacity-80">Most Popular</p>
+          <h3 class="text-xl mb-2">The Atelier</h3>
+          <p class="text-white/80 mb-5">For women scaling business and leadership capacity.</p>
+          <p class="text-3xl mb-5">$4,500<span class="text-sm text-white/80">/year</span></p>
+          <ul class="space-y-2 mb-7 text-white/90">
+            <li>Everything in Circle</li>
+            <li>Private strategy workshops</li>
+            <li>Quarterly implementation labs</li>
+          </ul>
+          <a href="#" class="mt-auto text-center bg-white text-primary px-6 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all">Choose Atelier</a>
+        </div>
+
+        <div class="bg-white/75 border border-outline-variant/40 rounded-2xl p-7 flex flex-col">
+          <h3 class="text-xl text-primary mb-2">The Sovereign</h3>
+          <p class="text-on-surface-variant mb-5">For high-touch mentorship and private advisory.</p>
+          <p class="text-3xl text-primary mb-5">$12,000<span class="text-sm text-on-surface-variant">/year</span></p>
+          <ul class="text-on-surface-variant space-y-2 mb-7">
+            <li>Everything in Atelier</li>
+            <li>Private advisory sessions</li>
+            <li>Concierge-level support</li>
+          </ul>
+          <a href="#" class="mt-auto text-center bg-primary text-white px-6 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all">Choose Sovereign</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-24">
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-8">A Typical Week Inside</h2>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="bg-white/70 border border-outline-variant/30 rounded-2xl p-6">
+          <p class="font-label-caps text-tertiary mb-2">Monday</p>
+          <h3 class="text-primary mb-2">Planning Sprint</h3>
+          <p class="text-on-surface-variant">Set priorities and align your week with measurable outcomes.</p>
+        </div>
+        <div class="bg-white/70 border border-outline-variant/30 rounded-2xl p-6">
+          <p class="font-label-caps text-tertiary mb-2">Wednesday</p>
+          <h3 class="text-primary mb-2">Live Training</h3>
+          <p class="text-on-surface-variant">Mentor-led strategy session focused on execution.</p>
+        </div>
+        <div class="bg-white/70 border border-outline-variant/30 rounded-2xl p-6">
+          <p class="font-label-caps text-tertiary mb-2">Thursday</p>
+          <h3 class="text-primary mb-2">Office Hours</h3>
+          <p class="text-on-surface-variant">Get support on blockers and receive direct guidance.</p>
+        </div>
+        <div class="bg-white/70 border border-outline-variant/30 rounded-2xl p-6">
+          <p class="font-label-caps text-tertiary mb-2">Friday</p>
+          <h3 class="text-primary mb-2">Review + Reset</h3>
+          <p class="text-on-surface-variant">Track wins, lessons, and goals for the next sprint.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-24">
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-8">Member Results</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="relative rounded-3xl overflow-hidden h-[420px]">
+          <img src="images/feedback-01.png" alt="Member success story" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent p-8 flex items-end">
+            <p class="text-white">"I moved from scattered effort to a clear strategy and doubled my confidence in high-stakes decisions."</p>
+          </div>
+        </div>
+        <div class="relative rounded-3xl overflow-hidden h-[420px]">
+          <img src="images/feedback-02.png" alt="Member testimonial" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent p-8 flex items-end">
+            <p class="text-white">"The structure, accountability, and sisterhood helped me grow my business without burnout."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-24">
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-8">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="bg-white/70 border border-outline-variant/40 rounded-2xl p-6">
+          <summary class="cursor-pointer text-primary">Is this membership beginner-friendly?</summary>
+          <p class="mt-3 text-on-surface-variant">Yes. The framework supports women at different stages through clear pathways and mentorship support.</p>
+        </details>
+        <details class="bg-white/70 border border-outline-variant/40 rounded-2xl p-6">
+          <summary class="cursor-pointer text-primary">How much time should I commit weekly?</summary>
+          <p class="mt-3 text-on-surface-variant">Most members invest 3 to 5 focused hours per week to attend sessions and implement steps.</p>
+        </details>
+        <details class="bg-white/70 border border-outline-variant/40 rounded-2xl p-6">
+          <summary class="cursor-pointer text-primary">Can I upgrade my plan later?</summary>
+          <p class="mt-3 text-on-surface-variant">Yes. You can upgrade as your goals grow and your support needs evolve.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gradient-to-b from-surface to-white border-t border-outline-variant/30">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 grid md:grid-cols-4 gap-8">
+      <div class="md:col-span-2">
+        <img src="logo.png" alt="Taalaki" class="h-10 w-auto mb-4" />
+        <p class="text-on-surface-variant max-w-md">A curated ecosystem for women building meaningful growth across life, business, and financial leadership.</p>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-primary mb-4">Explore</h4>
+        <ul class="space-y-2 text-on-surface-variant">
+          <li><a href="index.html" class="hover:text-primary transition-colors">Home</a></li>
+          <li><a href="about.html" class="hover:text-primary transition-colors">About</a></li>
+          <li><a href="membership.html" class="hover:text-primary transition-colors">Membership</a></li>
+          <li><a href="partners.html" class="hover:text-primary transition-colors">Partners</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-primary mb-4">Join</h4>
+        <a href="membership.html" class="inline-block bg-primary text-white px-6 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all">Apply Now</a>
+      </div>
+    </div>
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-10 pt-2 border-t border-outline-variant/30 text-on-surface-variant text-sm">
+      Copyright 2026 Taalaki. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

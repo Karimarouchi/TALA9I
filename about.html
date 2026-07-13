@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Taalaki</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#8e5571",
+            "on-primary": "#ffffff",
+            "secondary": "#7a5b6a",
+            "tertiary": "#9c6b5e",
+            "background": "#fcf4f7",
+            "surface": "#fcf4f7",
+            "on-surface": "#1c1016",
+            "on-surface-variant": "#54323f",
+            "outline-variant": "#d4b3bf"
+          },
+          spacing: {
+            "margin-desktop": "80px",
+            "margin-mobile": "24px",
+            "container-max": "1440px"
+          },
+          fontFamily: {
+            "headline-lg": ["Newsreader"],
+            "body-md": ["Inter"],
+            "label-caps": ["Inter"]
+          },
+          fontSize: {
+            "headline-lg": ["40px", { lineHeight: "1.2", letterSpacing: "0.01em", fontWeight: "400" }],
+            "body-md": ["16px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+            "label-caps": ["12px", { lineHeight: "1.2", letterSpacing: "0.15em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="font-body-md text-on-surface overflow-x-hidden">
+  <nav id="main-nav" class="fixed top-0 w-full z-50 border-b border-transparent">
+    <div class="flex justify-between items-center w-full px-margin-desktop py-6 max-w-container-max mx-auto">
+      <img src="LogoWhite.png" alt="Taalaki" class="nav-logo-white h-14 w-auto" />
+      <img src="logo.png" alt="Taalaki" class="nav-logo-color h-14 w-auto hidden" />
+
+      <div class="hidden md:flex items-center space-x-12">
+        <a href="index.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">Home</a>
+        <a href="about.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">About</a>
+        <a href="membership.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">Membership</a>
+        <a href="partners.html" class="nav-link font-label-caps text-label-caps text-white/80 hover:text-white transition-colors duration-300">Partners</a>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="membership.html" class="hidden lg:block bg-primary text-white px-8 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-80 active:scale-95 transition-all">Join the Circle</a>
+        <button id="mobile-menu-btn" aria-label="Open navigation menu" class="md:hidden p-2 rounded-full hover:bg-white/10 transition-colors">
+          <span class="material-symbols-outlined nav-icon text-white">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay md:hidden"></div>
+    <aside id="mobile-menu" class="mobile-sidebar md:hidden" aria-hidden="true">
+      <div class="flex items-center justify-between pb-6 border-b border-outline-variant/30">
+        <img src="logo.png" alt="Taalaki" class="h-10 w-auto" />
+        <button id="mobile-menu-close" aria-label="Close navigation menu" class="p-2 rounded-full hover:bg-black/5 transition-colors">
+          <span class="material-symbols-outlined text-on-surface">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col py-8 gap-5">
+        <a href="index.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">Home</a>
+        <a href="about.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">About</a>
+        <a href="membership.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">Membership</a>
+        <a href="partners.html" class="nav-link font-label-caps text-label-caps text-on-surface-variant">Partners</a>
+      </div>
+      <a href="membership.html" class="mt-auto bg-primary text-white px-8 py-3 rounded-full font-label-caps text-label-caps tracking-widest text-center hover:opacity-80 transition-all">Join the Circle</a>
+    </aside>
+  </nav>
+
+  <main>
+    <section class="page-hero overflow-hidden">
+      <img src="images/about-founder.jpeg" alt="Founder of Taalaki" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="relative z-10 max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop pt-36 pb-24">
+        <p class="font-label-caps text-label-caps text-white/80 mb-5">About Taalaki</p>
+        <h1 class="font-headline-lg text-headline-lg text-white max-w-3xl">A space built to help women lead with clarity, confidence, and financial freedom.</h1>
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="font-headline-lg text-headline-lg text-primary mb-6">Our Story</h2>
+          <p class="text-on-surface-variant mb-5">Taalaki started with one belief: every woman deserves to lead a life filled with purpose, passion, and achievement. We combine mentorship, business strategy, and financial guidance in one elegant ecosystem.</p>
+          <p class="text-on-surface-variant">Our mission is to support ambitious women as they transform personal vision into measurable results, while staying grounded in values, grace, and community.</p>
+        </div>
+        <img src="images/about-team.jpg" alt="Taalaki women community" class="rounded-3xl shadow-xl w-full h-[420px] object-cover" />
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-24">
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-8">What We Stand For</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white/70 border border-outline-variant/40 rounded-2xl p-7">
+          <h3 class="text-lg text-primary mb-3">Growth</h3>
+          <p class="text-on-surface-variant">Practical education that helps women build stronger thinking, clearer goals, and confident decision-making.</p>
+        </div>
+        <div class="bg-white/70 border border-outline-variant/40 rounded-2xl p-7">
+          <h3 class="text-lg text-primary mb-3">Business</h3>
+          <p class="text-on-surface-variant">Real systems for building offers, attracting aligned clients, and creating sustainable business momentum.</p>
+        </div>
+        <div class="bg-white/70 border border-outline-variant/40 rounded-2xl p-7">
+          <h3 class="text-lg text-primary mb-3">Financial Freedom</h3>
+          <p class="text-on-surface-variant">Simple and strategic frameworks to build wealth responsibly and create long-term independence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-24">
+      <div class="bg-white/70 border border-outline-variant/40 rounded-3xl p-8 md:p-12">
+        <h2 class="font-headline-lg text-headline-lg text-primary mb-8">How We Work</h2>
+        <div class="grid md:grid-cols-4 gap-6">
+          <div>
+            <p class="font-label-caps text-tertiary mb-2">Step 1</p>
+            <h3 class="text-lg text-primary mb-2">Assess</h3>
+            <p class="text-on-surface-variant">We map your current reality, goals, and the constraints affecting progress.</p>
+          </div>
+          <div>
+            <p class="font-label-caps text-tertiary mb-2">Step 2</p>
+            <h3 class="text-lg text-primary mb-2">Design</h3>
+            <p class="text-on-surface-variant">You receive a clear roadmap across mindset, business, and financial strategy.</p>
+          </div>
+          <div>
+            <p class="font-label-caps text-tertiary mb-2">Step 3</p>
+            <h3 class="text-lg text-primary mb-2">Implement</h3>
+            <p class="text-on-surface-variant">Mentors and community checkpoints turn strategy into weekly execution.</p>
+          </div>
+          <div>
+            <p class="font-label-caps text-tertiary mb-2">Step 4</p>
+            <h3 class="text-lg text-primary mb-2">Scale</h3>
+            <p class="text-on-surface-variant">We optimize systems for growth, sustainability, and long-term leadership impact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-24">
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-8">Inside Taalaki</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <img src="images/story-02.png" alt="Mentor portrait" class="rounded-2xl h-[320px] w-full object-cover" />
+        <img src="images/story-03.png" alt="Leadership portrait" class="rounded-2xl h-[320px] w-full object-cover" />
+        <img src="images/story-04.png" alt="Community gathering" class="rounded-2xl h-[320px] w-full object-cover" />
+      </div>
+    </section>
+
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-24">
+      <div class="bg-primary text-white rounded-3xl p-8 md:p-12 grid lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <p class="font-label-caps opacity-80 mb-3">Ready to Begin?</p>
+          <h2 class="font-headline-lg text-headline-lg mb-4">Join the Membership and build the next chapter with structure and support.</h2>
+          <p class="text-white/80">Move from ambition to execution with a community that matches your standard.</p>
+        </div>
+        <div class="flex lg:justify-end">
+          <a href="membership.html" class="inline-block bg-white text-primary px-8 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all">Go to Membership</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gradient-to-b from-surface to-white border-t border-outline-variant/30">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 grid md:grid-cols-4 gap-8">
+      <div class="md:col-span-2">
+        <img src="logo.png" alt="Taalaki" class="h-10 w-auto mb-4" />
+        <p class="text-on-surface-variant max-w-md">A curated ecosystem for women building meaningful growth across life, business, and financial leadership.</p>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-primary mb-4">Explore</h4>
+        <ul class="space-y-2 text-on-surface-variant">
+          <li><a href="index.html" class="hover:text-primary transition-colors">Home</a></li>
+          <li><a href="about.html" class="hover:text-primary transition-colors">About</a></li>
+          <li><a href="membership.html" class="hover:text-primary transition-colors">Membership</a></li>
+          <li><a href="partners.html" class="hover:text-primary transition-colors">Partners</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-label-caps text-label-caps text-primary mb-4">Join</h4>
+        <a href="membership.html" class="inline-block bg-primary text-white px-6 py-3 rounded-full font-label-caps text-label-caps tracking-widest hover:opacity-90 transition-all">Apply Now</a>
+      </div>
+    </div>
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-10 pt-2 border-t border-outline-variant/30 text-on-surface-variant text-sm">
+      Copyright 2026 Taalaki. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
